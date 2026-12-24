@@ -119,3 +119,31 @@ Other editions are not verified.
 - A complete 100% playthrough has not yet been independently verified. There is no guaranteed locked 30 FPS.
 - With the default Xbox button layout (`input_xbox_layout = true`), **Switch B confirms** and **Switch A cancels**
   in-game. Inside the startup menu (`Hold Y`), **Switch A always confirms** and **Switch B always goes back**.
+
+## Source code
+
+| Folder | What it is |
+|---|---|
+| `app/` | the port: hooks, configuration, renderer glue |
+| `sdk/` | modified ReXGlue SDK with the Switch layer, the deko3d renderer and the startup menu |
+| `sdk/thirdparty/uam/` | modified shader compiler, see its `PATCHES.md` |
+| `shaders/` | shader translation tools |
+| `patches/`, `mesa/` | changes to third-party code |
+| `tools/` | build and analysis tools |
+
+This is the source the 1.0 release was built from, without what is made from the game. Not included:
+
+- the game, the C++ generated from its executable (`app/generated/`) and its translated shaders: everyone makes them
+  from their own copy (`tools/extract_iso.py`, `tools/codegen.ps1`, `shaders/`);
+- unchanged third-party sources: `tools/fetch_thirdparty.py` fetches those of the SDK; put
+  [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) `vulkan-sdk-1.4.363.0` in `sdk/thirdparty/SPIRV-Cross`;
+- the PGO profile of the release, and two Far Cry 3 files that the Far Cry 4 build compiles to nothing.
+
+There is no step-by-step build guide yet, and a build from a clean checkout has not been verified. Comments mention
+working notes (`docs/`, `work/`, `logs/`) that are not part of this repository. Internal names keep the `fc3` prefix of
+the code base this port grew from.
+
+## License and credits
+
+GPL-3.0, see [LICENSE](LICENSE). Parts are under other licenses, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Based on [fc3-nx](https://github.com/barbaruiva25/fc3-nx) and the projects listed there.

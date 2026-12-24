@@ -1,0 +1,39 @@
+# ReXGlue recompilation manifest for FAR CRY 4 (Xbox 360 retail disc, default.xex). fc4-switch bring-up.
+#
+# The project name stays "fc3" on purpose: it is the prefix of the generated code (fc3_recomp.N.cpp, fc3_pch.h) and of
+# every cvar of the F-Cry3-NX code base this tree is built on, so the app sources and all FC3 tooling work unchanged.
+# The Far Cry 3 manifest is kept in app/fc3-reference/fc3_manifest.toml.
+#
+# Far Cry 4 disc (XGD3), read 2026-11-23 with tools/extract_iso.py --info:
+#   default.xex  1,163,264 B, SHA-256 79e53f69..., title 555308CA, media 09D5655A, v0.0.0.3, base 0x82000000,
+#                entry 0x82152690, image 2,293,760 B: a small LAUNCHER, not the game.
+#   game.xex    13,701,120 B, SHA-256 5e15376e..., title 555308CA, media 09D5655A, v0.0.0.3, base 0x82000000,
+#                entry 0x83F3F630, image 37,289,984 B (FC3's default.xex: 33,947,648 B). THE GAME: recompile this.
+# Both have base 0x82000000, so they cannot be loaded together: default.xex hands over to game.xex (launch, not
+# XexLoadImage) [hypothesis: confirm from default.xex imports / strings]. The port boots game.xex directly.
+
+[project]
+name = "fc3"
+sdk_version = "0.10.0"
+# Your own game files: the extracted disc (assets/game_root, made by tools/extract_iso.py), with default.xex
+# at its root. Nothing from the game is distributed with this project.
+game_root = "../assets/game_root"  # fc4: relative to app/
+
+[entrypoint]
+file_path = "../assets/game_root/game.xex"  # fc4: the game executable (see header)
+out_directory_path = "generated/default"
+
+# The includes are processed before this table, so whatever is set here overrides what is included.
+#   overrides.toml       written by hand: code the automatic function discovery misses, each with its evidence
+#   codegen_flavor.toml  the codegen flavour, written by tools\codegen.ps1 -Flavor: empty for "classic", a copy of
+#                        perf_overrides.toml (code generation options for speed) for "optimised"
+includes = ["overrides.toml", "codegen_flavor.toml"]
+
+# Modules are added here as they are found: a guest DLL loaded with XexLoadImage needs its own [[modules]] entry.
+# Candidates in Far Cry 3's data (re-check for FC4) (checked with tools/rel_info.py over ige.dat, startup.dat and common.dat):
+#   - ige.dat (39 MB): Ubisoft's internal engine code. A .fat/.dat pair like the world's, so the code is inside a
+#     container, not a plain XEX: whether the game XexLoadImage's it is one of the first things the boot log must
+#     answer ("Call to invalid or unregistered function" at a guest address outside default.xex's range).
+#   - UplayBrowser.xex (5 MB): the Uplay overlay, a separate title's executable. It is not the game and is not
+#     loaded by default.xex; it is only here as a note.
+# Nothing is listed yet: the first codegen run below is what tells us which module the game actually loads.
