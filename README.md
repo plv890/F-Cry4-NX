@@ -1,6 +1,6 @@
 # F-Cry4-NX
 
-Version v1.0 (pre-release)
+Version 1.0 (First Look)
 
 An unofficial, non-commercial port of the Xbox 360 version of Far Cry 4 to the Nintendo Switch, made by static
 recompilation with [ReXGlue](https://github.com/rexglue/rexglue-sdk) and drawn with a deko3d renderer. It is not an emulator.
@@ -51,7 +51,7 @@ Captured on a Nintendo Switch (1280×720). The overlay is Status Monitor.
 
 ## Download and install
 
-Download from [F-Cry4-NX Releases](https://github.com/plv890/F-Cry4-NX/releases) (once published).
+Download from [F-Cry4-NX Releases](https://github.com/plv890/F-Cry4-NX/releases).
 Keep the documented `switch/fc4-nx/` SD paths unchanged.
 
 **Far Cry 4 runs directly from an Xbox 360 ISO** and includes a **native startup screen with an expanded settings menu
@@ -68,6 +68,7 @@ sdmc:/switch/fc4-nx/
   fc4.nro
   fc4.toml
   fc4dk_shaders.dslib
+  shadercache_dksh.bin
   Far Cry 4.iso
 ```
 
@@ -108,9 +109,13 @@ Other editions are not verified.
 
 ## Status and known limitations
 
+**This is a first look, not a finished port.**
+
 - Booting, loading saves, open-world gameplay, missions, hang-gliding, driving, world map, and cutscenes have been
   tested on one overclocked Nintendo Switch (2.0–2.3 GHz CPU, 1075 MHz GPU, 3000 MHz RAM), typically running around
-  25–30 FPS in open-world gameplay with occasional drops in heavy villages/outposts.
+  25–30 FPS in open-world gameplay with occasional drops in heavy villages/outposts. Recorded handheld runs
+  averaged 29.0 FPS at 720p (the default) and 28.2 FPS at 540p, on different routes. 720p drops to 24-25 FPS more often;
+  choose 540p in the startup menu for a smoother game, or 360p for the most stable frame rate.
 - A complete 100% playthrough has not yet been independently verified. There is no guaranteed locked 30 FPS.
 - With the default Xbox button layout (`input_xbox_layout = true`), **Switch B confirms** and **Switch A cancels**
   in-game. Inside the startup menu (`Hold Y`), **Switch A always confirms** and **Switch B always goes back**.
